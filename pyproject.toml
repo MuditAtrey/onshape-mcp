@@ -1,5 +1,5 @@
 [project]
-name = "onshape-mcp"
+name = "onshape-mcp-server"
 version = "1.2.0"
 description = "Model Context Protocol (MCP) server for inspecting, generating, and editing parametric 3D CAD models in Onshape."
 authors = [
@@ -105,5 +105,13 @@ warn_unused_configs = true
 disallow_untyped_defs = false
 disallow_incomplete_defs = false
 
+[project.urls]
+Repository = "https://github.com/MuditAtrey/onshape-mcp"
+Issues = "https://github.com/MuditAtrey/onshape-mcp/issues"
+
 [project.scripts]
 onshape-mcp = "onshape_mcp.server:main"
+onshape-mcp-server = "onshape_mcp.server:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["onshape_mcp"]

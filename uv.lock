@@ -893,7 +893,7 @@ wheels = [
 ]
 
 [[package]]
-name = "onshape-mcp"
+name = "onshape-mcp-server"
 version = "1.2.0"
 source = { editable = "." }
 dependencies = [
