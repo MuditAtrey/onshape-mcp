@@ -18,6 +18,7 @@ from loguru import logger
 _package_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 load_dotenv(os.path.join(_package_dir, ".env"))
 
+from . import __version__
 from .api.client import OnshapeClient, OnshapeCredentials
 from .api.partstudio import PartStudioManager
 from .api.variables import VariableManager
@@ -156,7 +157,7 @@ list_entities, or from create_offset_plane).
 - Constraint-first `create_sketch`: `HORIZONTAL`/`VERTICAL` work on LINE entities only (on a point, use `DISTANCE(direction=VERTICAL, value="0 mm")` to pin to the horizontal axis). There is NO magic `origin` keyword — add a `{type:"point", id:"origin", at:[0,0]}` entity if you need a sketch-local anchor for parametric resize. Circles/arcs need center+radius SEEDS even when a constraint will drive final values. `POINT_ON` is not a separate type — use `COINCIDENT` with a point sub-ref.
 """
 
-app = Server("onshape-mcp", instructions=_INSTRUCTIONS)
+app = Server("onshape-mcp", version=__version__, instructions=_INSTRUCTIONS)
 
 # Initialize Onshape client. Accept both naming conventions: upstream uses
 # ONSHAPE_ACCESS_KEY/SECRET_KEY, Onshape's developer portal examples use
